@@ -1,6 +1,6 @@
 bot/
-build/
-build/web/
+/build/
+/build/web/
 dest/
 plugins/clear
 plugins/anime

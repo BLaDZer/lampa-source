@@ -1,0 +1,19 @@
+services:
+    nodejs:
+        build:
+            context: "."
+            dockerfile: "docker/build/NodeJs/Dockerfile"
+#        image: node:lts-alpine
+#        image: node:lts-slim
+#        user: "node"
+        working_dir: /home/node/app
+        container_name: nodejs
+        restart: always
+        volumes:
+            - ".:/home/node/app"
+        ports: # use if it is necessary to expose the container to the host machine
+            - "3000:3000"
+            - "3001:3001"
+        command: ["npm", "start"]
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
